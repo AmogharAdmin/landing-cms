@@ -1,12 +1,12 @@
 "use client";
 
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, type ReactNode, useState } from "react";
 import { ImagePlus, LoaderCircle, Plus, Trash2 } from "lucide-react";
 import type { SiteData } from "@/types/site";
 import { StylePopup, type PathPart } from "@/components/admin/editor-ui";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
 import { uploadFileAsset } from "@/lib/client/upload";
-import { richTextSurfaceStyle } from "@/lib/typography";
+import { richTextSurfaceStyle, textStyle } from "@/lib/typography";
 
 type FooterEditorProps = {
   value: SiteData["footer"];
@@ -99,8 +99,46 @@ export function FooterEditor({
               onChange={(event) => patch("managedBy", event.target.value)}
               rows={3}
               className="admin-input min-h-20 resize-y py-3"
+              style={textStyle(value, "managedBy")}
             />
           </label>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label>
+              <span className="mb-1 flex items-center gap-1">
+                <span className="admin-label">Managed by label</span>
+                <StylePopup title="managed by label" parent={record} fieldKey="managedByLabel" parentPath={["footer"]} onUpdate={onUpdate} />
+              </span>
+              <input
+                value={value.managedByLabel || ""}
+                onChange={(event) => patch("managedByLabel", event.target.value)}
+                className="admin-input"
+                placeholder="Website Managed By:"
+                style={textStyle(value, "managedByLabel")}
+              />
+            </label>
+            <label>
+              <span className="mb-1 flex items-center gap-1">
+                <span className="admin-label">Read more label</span>
+                <StylePopup title="read more" parent={record} fieldKey="readMore" parentPath={["footer"]} onUpdate={onUpdate} />
+              </span>
+              <input
+                value={value.readMore || ""}
+                onChange={(event) => patch("readMore", event.target.value)}
+                className="admin-input"
+                placeholder="Read More"
+                style={textStyle(value, "readMore")}
+              />
+            </label>
+            <label>
+              <span className="admin-label">Read less label</span>
+              <input
+                value={value.readLess || ""}
+                onChange={(event) => patch("readLess", event.target.value)}
+                className="admin-input"
+                placeholder="Read Less"
+              />
+            </label>
+          </div>
           <label>
             <span className="mb-1 flex items-center gap-1">
               <span className="admin-label">Copyright text</span>
@@ -146,11 +184,15 @@ export function FooterEditor({
       <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
         <h2 className="text-[14px] font-medium text-[#0b1f35]">RERA</h2>
         <label>
-          <span className="admin-label">RERA title</span>
-          <input value={value.reraTitle} onChange={(event) => patch("reraTitle", event.target.value)} className="admin-input" />
+          <span className="mb-1 flex items-center gap-1">
+            <span className="admin-label">RERA title</span>
+            <StylePopup title="RERA title" parent={record} fieldKey="reraTitle" parentPath={["footer"]} onUpdate={onUpdate} />
+          </span>
+          <input value={value.reraTitle} onChange={(event) => patch("reraTitle", event.target.value)} className="admin-input" style={textStyle(value, "reraTitle")} />
         </label>
         <StringListEditor
           title="RERA phases"
+          styleControl={<StylePopup title="RERA phase" parent={record} fieldKey="reraPhase" parentPath={["footer"]} onUpdate={onUpdate} />}
           items={value.reraPhases || []}
           onChange={(next) => patch("reraPhases", next)}
           placeholder="Phase registration number"
@@ -160,15 +202,20 @@ export function FooterEditor({
       <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
         <h2 className="text-[14px] font-medium text-[#0b1f35]">Disclaimer</h2>
         <label>
-          <span className="admin-label">Disclaimer title</span>
+          <span className="mb-1 flex items-center gap-1">
+            <span className="admin-label">Disclaimer title</span>
+            <StylePopup title="disclaimer title" parent={record} fieldKey="disclaimerTitle" parentPath={["footer"]} onUpdate={onUpdate} />
+          </span>
           <input
             value={value.disclaimerTitle}
             onChange={(event) => patch("disclaimerTitle", event.target.value)}
             className="admin-input"
+            style={textStyle(value, "disclaimerTitle")}
           />
         </label>
         <StringListEditor
           title="Disclaimer paragraphs"
+          styleControl={<StylePopup title="disclaimer paragraph" parent={record} fieldKey="disclaimerParagraph" parentPath={["footer"]} onUpdate={onUpdate} />}
           items={value.disclaimerParagraphs || []}
           onChange={(next) => patch("disclaimerParagraphs", next)}
           placeholder="Disclaimer paragraph"
@@ -181,12 +228,14 @@ export function FooterEditor({
 
 function StringListEditor({
   title,
+  styleControl,
   items,
   onChange,
   placeholder,
   multiline = false,
 }: {
   title: string;
+  styleControl?: ReactNode;
   items: string[];
   onChange: (next: string[]) => void;
   placeholder: string;
@@ -195,9 +244,12 @@ function StringListEditor({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[12px] font-medium text-slate-600">
-          {title} · {items.length} item{items.length === 1 ? "" : "s"}
-        </p>
+        <div className="flex items-center gap-1">
+          <p className="text-[12px] font-medium text-slate-600">
+            {title} · {items.length} item{items.length === 1 ? "" : "s"}
+          </p>
+          {styleControl}
+        </div>
         <button
           type="button"
           onClick={() => onChange([...items, ""])}

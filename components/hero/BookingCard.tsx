@@ -69,8 +69,8 @@ export function BookingCard() {
               key={`${item.label}-${index}`}
               className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] items-center gap-4 py-2 ${index ? "border-t border-[#e4e1da]" : ""}`}
             >
-              <dt className="font-medium">{item.label}</dt>
-              <dd className="font-bold normal-case text-[#172238]">{item.value}</dd>
+              <dt className="font-medium" style={textStyle(item, "label")}>{item.label}</dt>
+              <dd className="font-bold normal-case text-[#172238]" style={textStyle(item, "value")}>{item.value}</dd>
             </div>
           ))}
         </dl>
@@ -82,21 +82,21 @@ export function BookingCard() {
           <div className="border border-dashed border-white/65 px-4 py-2.5">
             <div className="flex items-center gap-3 text-[#f2cd75]">
               <span className="h-px flex-1 bg-[#f2cd75]/45" />
-              <p className="text-[12px] font-bold tracking-[0.04em]">{bookingCard.benefitsTitle ?? "EARLY BUYER BENEFITS"}</p>
+              <p className="text-[12px] font-bold tracking-[0.04em]" style={textStyle(bookingCard, "benefitsTitle")}>{bookingCard.benefitsTitle ?? "EARLY BUYER BENEFITS"}</p>
               <span className="h-px flex-1 bg-[#f2cd75]/45" />
             </div>
             <div className="mt-1 text-[11px] leading-5 lg:text-[12px]">
               {bookingCard.benefits.map((benefit, index) => (
-                <p key={benefit} className={index ? "border-t border-white/15" : ""}>{benefit}</p>
+                <p key={benefit} className={index ? "border-t border-white/15" : ""} style={textStyle(bookingCard, "benefitItem")}>{benefit}</p>
               ))}
             </div>
           </div>
         </div>
 
-        <p className="mt-3 text-center text-[10px] leading-4 text-[var(--color-muted)] lg:text-[11px]">{bookingCard.propertyText}</p>
-        <p className="text-center text-[11px] leading-4">{bookingCard.pricePrefix}</p>
-        <p className="mt-0.5 text-center text-[31px] font-extrabold leading-none tracking-[-0.025em] lg:text-[35px]">
-          {bookingCard.price} <span className="text-[11px] font-medium tracking-normal">{bookingCard.priceSuffix}</span>
+        <p className="mt-3 text-center text-[10px] leading-4 text-[var(--color-muted)] lg:text-[11px]" style={textStyle(bookingCard, "propertyText")}>{bookingCard.propertyText}</p>
+        <p className="text-center text-[11px] leading-4" style={textStyle(bookingCard, "pricePrefix")}>{bookingCard.pricePrefix}</p>
+        <p className="mt-0.5 text-center text-[31px] font-extrabold leading-none tracking-[-0.025em] lg:text-[35px]" style={textStyle(bookingCard, "price")}>
+          {bookingCard.price} <span className="text-[11px] font-medium tracking-normal" style={textStyle(bookingCard, "priceSuffix")}>{bookingCard.priceSuffix}</span>
         </p>
 
         <a
@@ -113,10 +113,10 @@ export function BookingCard() {
         </a>
 
         <div className="mt-3 flex items-center justify-center gap-1.5 border-t border-[#ece9e3] pt-3 text-[var(--color-secondary)]">
-          <span className="mr-1 rounded bg-white px-1 text-[12px] font-bold text-[#4285f4] shadow">{bookingCard.ratingSource}</span>
+          <span className="mr-1 rounded bg-white px-1 text-[12px] font-bold text-[#4285f4] shadow" style={textStyle(bookingCard, "ratingSource")}>{bookingCard.ratingSource}</span>
           {Array.from({ length: bookingCard.ratingStars }, (_, star) => <Star key={star} className="size-3 fill-current" />)}
           <span className="mx-1 h-4 w-px bg-[#d8d5ce]" />
-          <span className="text-[10px] text-[var(--color-muted)]">{bookingCard.ratingLabel}</span>
+          <span className="text-[10px] text-[var(--color-muted)]" style={textStyle(bookingCard, "ratingLabel")}>{bookingCard.ratingLabel}</span>
         </div>
       </div>
     </aside>

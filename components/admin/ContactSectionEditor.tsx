@@ -166,16 +166,25 @@ export function ContactSectionEditor({
         <h2 className="text-[14px] font-medium text-[#0b1f35]">Form settings</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="min-w-0">
-            <span className="admin-label">Submit button label</span>
-            <input value={section.submitLabel || ""} onChange={(event) => patch("submitLabel", event.target.value)} className="admin-input" />
+            <span className="mb-1 flex items-center gap-1">
+              <span className="admin-label">Submit button label</span>
+              <StylePopup title="submit label" parent={record} fieldKey="submitLabel" parentPath={["contactSection"]} onUpdate={onUpdate} />
+            </span>
+            <input value={section.submitLabel || ""} onChange={(event) => patch("submitLabel", event.target.value)} className="admin-input" style={textStyle(section, "submitLabel")} />
           </label>
           <label className="min-w-0">
-            <span className="admin-label">Success message</span>
-            <input value={section.successMessage || ""} onChange={(event) => patch("successMessage", event.target.value)} className="admin-input" />
+            <span className="mb-1 flex items-center gap-1">
+              <span className="admin-label">Success message</span>
+              <StylePopup title="success message" parent={record} fieldKey="successMessage" parentPath={["contactSection"]} onUpdate={onUpdate} />
+            </span>
+            <input value={section.successMessage || ""} onChange={(event) => patch("successMessage", event.target.value)} className="admin-input" style={textStyle(section, "successMessage")} />
           </label>
           <label className="min-w-0 sm:col-span-2">
-            <span className="admin-label">Footer note</span>
-            <input value={section.footerText || ""} onChange={(event) => patch("footerText", event.target.value)} className="admin-input" />
+            <span className="mb-1 flex items-center gap-1">
+              <span className="admin-label">Footer note</span>
+              <StylePopup title="footer note" parent={record} fieldKey="footerText" parentPath={["contactSection"]} onUpdate={onUpdate} />
+            </span>
+            <input value={section.footerText || ""} onChange={(event) => patch("footerText", event.target.value)} className="admin-input" style={textStyle(section, "footerText")} />
           </label>
           <label className="min-w-0 sm:col-span-2">
             <span className="admin-label">Form tracking ID</span>

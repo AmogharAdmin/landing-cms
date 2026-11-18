@@ -1,16 +1,18 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import type { HomeTabAppearance } from "@/lib/homes";
-import type { PropertyTab } from "@/types/site";
+import { textStyle } from "@/lib/typography";
+import type { PropertyTab, SiteData } from "@/types/site";
 
 type PropertyTabsProps = {
   tabs: PropertyTab[];
   activeId: string;
   onChange: (id: string) => void;
   appearance?: HomeTabAppearance;
+  homes: SiteData["homes"];
 };
 
-export function PropertyTabs({ tabs, activeId, onChange, appearance }: PropertyTabsProps) {
+export function PropertyTabs({ tabs, activeId, onChange, appearance, homes }: PropertyTabsProps) {
   const frameStyle: CSSProperties = {};
   if (appearance?.borderColor) frameStyle.borderColor = appearance.borderColor;
   if (appearance?.borderWidth !== undefined) {
@@ -48,7 +50,7 @@ export function PropertyTabs({ tabs, activeId, onChange, appearance }: PropertyT
             } : undefined}
             onClick={() => onChange(tab.id)}
           >
-            {tab.label}
+            <span style={textStyle(homes, "tabLabel")}>{tab.label}</span>
           </button>
         );
       })}

@@ -155,8 +155,20 @@ export function AboutEditor({
                   onChange={(descriptionColor) => onUpdate(["about", "features", editingFeature, "descriptionColor"], descriptionColor)}
                 />
               </div>
-              <label><span className="admin-label">Title</span><input value={features[editingFeature].title} onChange={(event) => onUpdate(["about", "features", editingFeature, "title"], event.target.value)} className="admin-input" /></label>
-              <label><span className="admin-label">Description</span><textarea value={features[editingFeature].description} onChange={(event) => onUpdate(["about", "features", editingFeature, "description"], event.target.value)} rows={3} className="admin-input min-h-20 resize-y py-2" /></label>
+              <label>
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Title</span>
+                  <StylePopup title="title" parent={features[editingFeature] as unknown as Record<string, unknown>} fieldKey="title" parentPath={["about", "features", editingFeature]} onUpdate={onUpdate} />
+                </span>
+                <input value={features[editingFeature].title} onChange={(event) => onUpdate(["about", "features", editingFeature, "title"], event.target.value)} className="admin-input" style={textStyle(features[editingFeature], "title")} />
+              </label>
+              <label>
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Description</span>
+                  <StylePopup title="description" parent={features[editingFeature] as unknown as Record<string, unknown>} fieldKey="description" parentPath={["about", "features", editingFeature]} onUpdate={onUpdate} />
+                </span>
+                <textarea value={features[editingFeature].description} onChange={(event) => onUpdate(["about", "features", editingFeature, "description"], event.target.value)} rows={3} className="admin-input min-h-20 resize-y py-2" style={textStyle(features[editingFeature], "description")} />
+              </label>
               <CtaBox
                 title="Feature link / button"
                 cta={features[editingFeature].cta}

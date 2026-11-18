@@ -1162,6 +1162,46 @@ export function HeroContentEditor({
           <textarea value={value.description} onChange={(event) => onUpdate(["hero", "description"], event.target.value)} rows={3} className="admin-input min-h-[4.5rem] resize-y py-2" style={textStyle(value, "description", { color: value.descriptionColor })} />
         </label>
 
+        <article className="rounded-xl border border-slate-200 bg-white p-4">
+          <p className="text-[12px] font-semibold text-slate-800">Layout size (tablet / desktop)</p>
+          <p className="mt-1 text-[11px] text-slate-500">Mobile band height stays under Mobile settings. Leave defaults to keep the current look.</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            <label>
+              <span className="admin-label">Section height (px)</span>
+              <input
+                type="number"
+                min={520}
+                max={1000}
+                value={Math.min(1000, Math.max(520, value.sectionHeight ?? 660))}
+                onChange={(event) => onUpdate(["hero", "sectionHeight"], Math.min(1000, Math.max(520, Number(event.target.value) || 660)))}
+                className="admin-input"
+              />
+            </label>
+            <label>
+              <span className="admin-label">Content width (%)</span>
+              <input
+                type="number"
+                min={40}
+                max={100}
+                value={Math.min(100, Math.max(40, value.containerWidth ?? 100))}
+                onChange={(event) => onUpdate(["hero", "containerWidth"], Math.min(100, Math.max(40, Number(event.target.value) || 100)))}
+                className="admin-input"
+              />
+            </label>
+            <label>
+              <span className="admin-label">Offer card width (px)</span>
+              <input
+                type="number"
+                min={320}
+                max={520}
+                value={Math.min(520, Math.max(320, value.bookingCardWidth ?? 400))}
+                onChange={(event) => onUpdate(["hero", "bookingCardWidth"], Math.min(520, Math.max(320, Number(event.target.value) || 400)))}
+                className="admin-input"
+              />
+            </label>
+          </div>
+        </article>
+
         <HeroBackgroundEditor
           value={value}
           onUpdate={onUpdate}
@@ -1257,13 +1297,22 @@ export function OfferCardEditor({
             className="mt-3.5 rounded-[10px] px-4 py-2 text-[11px] uppercase text-[#4e5b6b]"
             style={{ backgroundColor: resolveSpecsBackgroundColor(value) }}
           >
-            {specs.map((item, index) => (
-              <div key={index} className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 py-1.5 ${index ? "border-t border-[#e4e1da]" : ""}`}>
-                <input value={item.label} onChange={(event) => saveSpecs(specs.map((spec, specIndex) => specIndex === index ? { ...spec, label: event.target.value } : spec))} className="bg-transparent font-medium outline-none" />
-                <input value={item.value} onChange={(event) => saveSpecs(specs.map((spec, specIndex) => specIndex === index ? { ...spec, value: event.target.value } : spec))} className="bg-transparent text-right font-bold normal-case text-[#172238] outline-none" />
-                <button type="button" onClick={() => saveSpecs(specs.filter((_, specIndex) => specIndex !== index))} className="text-slate-400 hover:text-red-500" aria-label={`Remove ${item.label}`}><Trash2 className="size-3.5" /></button>
-              </div>
-            ))}
+            {specs.map((item, index) => {
+              const specRecord = item as unknown as Record<string, unknown>;
+              return (
+                <div key={index} className={`grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2 py-1.5 ${index ? "border-t border-[#e4e1da]" : ""}`}>
+                  <div className="flex min-w-0 items-center gap-1">
+                    <input value={item.label} onChange={(event) => saveSpecs(specs.map((spec, specIndex) => specIndex === index ? { ...spec, label: event.target.value } : spec))} className="min-w-0 flex-1 bg-transparent font-medium outline-none" style={textStyle(item, "label")} />
+                    <StylePopup title="spec label" parent={specRecord} fieldKey="label" parentPath={["bookingCard", "specs", index]} onUpdate={onUpdate} />
+                  </div>
+                  <div className="flex min-w-0 items-center gap-1">
+                    <input value={item.value} onChange={(event) => saveSpecs(specs.map((spec, specIndex) => specIndex === index ? { ...spec, value: event.target.value } : spec))} className="min-w-0 flex-1 bg-transparent text-right font-bold normal-case text-[#172238] outline-none" style={textStyle(item, "value")} />
+                    <StylePopup title="spec value" parent={specRecord} fieldKey="value" parentPath={["bookingCard", "specs", index]} onUpdate={onUpdate} />
+                  </div>
+                  <button type="button" onClick={() => saveSpecs(specs.filter((_, specIndex) => specIndex !== index))} className="text-slate-400 hover:text-red-500" aria-label={`Remove ${item.label}`}><Trash2 className="size-3.5" /></button>
+                </div>
+              );
+            })}
             {specs.length < MAX_BOOKING_SPECS ? (
               <button type="button" onClick={() => saveSpecs([...specs, { label: "New label", value: "New value" }])} className="mt-2 w-full text-center text-[10px] font-semibold uppercase tracking-wide text-[#9b6d30] hover:text-[#0b1f35]">+ Add row</button>
             ) : null}
@@ -1273,7 +1322,11 @@ export function OfferCardEditor({
             style={resolveBenefitsBackgroundStyle(value, customGradients)}
           >
             <div className="border border-dashed border-white/65 px-3 py-2.5">
-              <input value={value.benefitsTitle || ""} onChange={(event) => patch("benefitsTitle", event.target.value)} className="w-full bg-transparent text-center text-[12px] font-bold tracking-[0.04em] text-[#f2cd75] outline-none" />
+              <div className="flex items-center gap-1">
+                <input value={value.benefitsTitle || ""} onChange={(event) => patch("benefitsTitle", event.target.value)} className="min-w-0 flex-1 bg-transparent text-center text-[12px] font-bold tracking-[0.04em] text-[#f2cd75] outline-none" style={textStyle(value, "benefitsTitle")} />
+                <StylePopup title="benefits title" parent={record} fieldKey="benefitsTitle" parentPath={["bookingCard"]} onUpdate={onUpdate} />
+                <StylePopup title="benefit item" parent={record} fieldKey="benefitItem" parentPath={["bookingCard"]} onUpdate={onUpdate} />
+              </div>
               <div className="mt-1 space-y-1">
                 {value.benefits.map((benefit, index) => (
                   <div key={index} className="flex items-center gap-1">
@@ -1289,11 +1342,19 @@ export function OfferCardEditor({
               <button type="button" onClick={() => patch("benefits", [...value.benefits, "New benefit"])} className="mt-2 w-full text-center text-[10px] font-semibold text-white/80 hover:text-white">+ Add benefit</button>
             </div>
           </div>
-          <input value={value.propertyText} onChange={(event) => patch("propertyText", event.target.value)} className="mt-3 w-full bg-transparent text-center text-[10px] outline-none" />
-          <input value={value.pricePrefix} onChange={(event) => patch("pricePrefix", event.target.value)} className="w-full bg-transparent text-center text-[11px] outline-none" />
+          <div className="mt-3 flex items-center gap-1">
+            <input value={value.propertyText} onChange={(event) => patch("propertyText", event.target.value)} className="min-w-0 flex-1 bg-transparent text-center text-[10px] outline-none" style={textStyle(value, "propertyText")} />
+            <StylePopup title="property text" parent={record} fieldKey="propertyText" parentPath={["bookingCard"]} onUpdate={onUpdate} />
+          </div>
+          <div className="flex items-center gap-1">
+            <input value={value.pricePrefix} onChange={(event) => patch("pricePrefix", event.target.value)} className="min-w-0 flex-1 bg-transparent text-center text-[11px] outline-none" style={textStyle(value, "pricePrefix")} />
+            <StylePopup title="price prefix" parent={record} fieldKey="pricePrefix" parentPath={["bookingCard"]} onUpdate={onUpdate} />
+          </div>
           <div className="mt-0.5 flex items-baseline justify-center gap-2">
-            <input value={value.price} onChange={(event) => patch("price", event.target.value)} className="w-32 bg-transparent text-center text-[31px] font-extrabold outline-none" />
-            <input value={value.priceSuffix} onChange={(event) => patch("priceSuffix", event.target.value)} className="w-20 bg-transparent text-[11px] outline-none" />
+            <input value={value.price} onChange={(event) => patch("price", event.target.value)} className="w-32 bg-transparent text-center text-[31px] font-extrabold outline-none" style={textStyle(value, "price")} />
+            <StylePopup title="price" parent={record} fieldKey="price" parentPath={["bookingCard"]} onUpdate={onUpdate} />
+            <input value={value.priceSuffix} onChange={(event) => patch("priceSuffix", event.target.value)} className="w-20 bg-transparent text-[11px] outline-none" style={textStyle(value, "priceSuffix")} />
+            <StylePopup title="price suffix" parent={record} fieldKey="priceSuffix" parentPath={["bookingCard"]} onUpdate={onUpdate} />
           </div>
           <div
             className="mt-3 flex min-h-10 w-full items-center justify-center rounded-[6px] [background:var(--fill-secondary)] px-5 text-center text-[12px] font-bold text-white"
@@ -1305,9 +1366,11 @@ export function OfferCardEditor({
             {value.button.label}
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2 border-t border-[#ece9e3] pt-3">
-            <input value={value.ratingSource} onChange={(event) => patch("ratingSource", event.target.value)} className="w-8 rounded bg-white px-1 text-center text-[12px] font-bold text-[#4285f4] shadow outline-none" />
+            <input value={value.ratingSource} onChange={(event) => patch("ratingSource", event.target.value)} className="w-8 rounded bg-white px-1 text-center text-[12px] font-bold text-[#4285f4] shadow outline-none" style={textStyle(value, "ratingSource")} />
+            <StylePopup title="rating source" parent={record} fieldKey="ratingSource" parentPath={["bookingCard"]} onUpdate={onUpdate} />
             <input type="number" min={0} max={5} value={value.ratingStars} onChange={(event) => patch("ratingStars", Number(event.target.value))} className="w-12 bg-transparent text-center text-[11px] outline-none" />
-            <input value={value.ratingLabel} onChange={(event) => patch("ratingLabel", event.target.value)} className="min-w-0 flex-1 bg-transparent text-[10px] outline-none" />
+            <input value={value.ratingLabel} onChange={(event) => patch("ratingLabel", event.target.value)} className="min-w-0 flex-1 bg-transparent text-[10px] outline-none" style={textStyle(value, "ratingLabel")} />
+            <StylePopup title="rating label" parent={record} fieldKey="ratingLabel" parentPath={["bookingCard"]} onUpdate={onUpdate} />
           </div>
         </div>
       </aside>
@@ -1605,12 +1668,18 @@ export function HeroFactsEditor({
                 />
               </div>
               <label>
-                <span className="admin-label">Name</span>
-                <input value={items[editing].label} onChange={(event) => saveItem(editing, { ...items[editing], label: event.target.value })} className="admin-input" />
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Name</span>
+                  <StylePopup title="label" parent={items[editing] as unknown as Record<string, unknown>} fieldKey="label" parentPath={["heroFacts", editing]} onUpdate={onUpdate} />
+                </span>
+                <input value={items[editing].label} onChange={(event) => saveItem(editing, { ...items[editing], label: event.target.value })} className="admin-input" style={textStyle(items[editing], "label")} />
               </label>
               <label>
-                <span className="admin-label">Value</span>
-                <input value={items[editing].value} onChange={(event) => saveItem(editing, { ...items[editing], value: event.target.value })} className="admin-input" />
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Value</span>
+                  <StylePopup title="value" parent={items[editing] as unknown as Record<string, unknown>} fieldKey="value" parentPath={["heroFacts", editing]} onUpdate={onUpdate} />
+                </span>
+                <input value={items[editing].value} onChange={(event) => saveItem(editing, { ...items[editing], value: event.target.value })} className="admin-input" style={textStyle(items[editing], "value")} />
               </label>
             </div>
             <div className="mt-4 flex items-center justify-between">

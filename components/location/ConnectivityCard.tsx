@@ -8,7 +8,9 @@ import { isHexColor, textStyle } from "@/lib/typography";
 export function ConnectivityCard() {
   const siteData = useSiteData();
   const { location } = siteData;
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(
+    location.connectivityDefaultOpen === "collapsed" ? null : 0,
+  );
   const background = isHexColor(location.connectivityBackgroundColor) ? location.connectivityBackgroundColor : undefined;
   const iconColor = isHexColor(location.connectivityIconColor) ? location.connectivityIconColor : undefined;
 

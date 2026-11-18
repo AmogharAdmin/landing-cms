@@ -25,6 +25,9 @@ export function HomesList({ homes, properties }: HomesListProps) {
   const headingStyle = textStyle(homes, "heading");
   const isLocked = homes.floorPlanLocked !== false;
   const blurAmount = Math.min(20, Math.max(0, homes.floorPlanBlur ?? 3));
+  const headerBg = homes.listHeaderBackgroundColor?.trim() || undefined;
+  const rowBg = homes.listRowBackgroundColor?.trim() || "#ffffff";
+  const altRowBg = homes.listAlternateRowBackgroundColor?.trim() || "#f6f7f8";
 
   return (
     <div className="mt-6 grid items-start gap-5 pb-24 sm:pb-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(260px,0.72fr)] lg:gap-6">
@@ -49,11 +52,12 @@ export function HomesList({ homes, properties }: HomesListProps) {
             return (
               <li
                 key={property.id}
-                className="rounded-lg border border-[var(--color-primary)]/10 bg-white px-4 py-3.5"
+                className="rounded-lg border border-[var(--color-primary)]/10 px-4 py-3.5"
+                style={{ backgroundColor: rowIndex % 2 === 1 ? altRowBg : rowBg }}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--color-muted)]">
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--color-muted)]" style={textStyle(homes, "listTypeLabel")}>
                       {typeLabel}
                     </p>
                     <p
@@ -65,7 +69,7 @@ export function HomesList({ homes, properties }: HomesListProps) {
                   </div>
                   {price ? (
                     <div className="shrink-0 text-right">
-                      <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--color-muted)]">
+                      <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--color-muted)]" style={textStyle(homes, "listPriceLabel")}>
                         {priceLabel}
                       </p>
                       <p
@@ -79,7 +83,7 @@ export function HomesList({ homes, properties }: HomesListProps) {
                 </div>
                 {property.area?.trim() ? (
                   <p className="mt-2 text-[13px] text-[var(--color-muted)]">
-                    <span className="font-medium text-[var(--color-text)]">{areaLabel}: </span>
+                    <span className="font-medium text-[var(--color-text)]" style={textStyle(homes, "listAreaLabel")}>{areaLabel}: </span>
                     <span style={textStyle(property, "area")}>{property.area}</span>
                   </p>
                 ) : null}
@@ -104,10 +108,13 @@ export function HomesList({ homes, properties }: HomesListProps) {
         <div className="mt-4 hidden overflow-x-auto rounded-md border border-[var(--color-primary)]/10 bg-white md:block">
           <table className="w-full min-w-[560px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-[var(--color-primary)]/10 text-[13px] font-medium text-[var(--color-muted)]">
-                <th scope="col" className="px-4 py-3 font-medium">{typeLabel}</th>
-                <th scope="col" className="px-4 py-3 font-medium">{areaLabel}</th>
-                <th scope="col" className="px-4 py-3 font-medium">{priceLabel}</th>
+              <tr
+                className="border-b border-[var(--color-primary)]/10 text-[13px] font-medium text-[var(--color-muted)]"
+                style={headerBg ? { backgroundColor: headerBg } : undefined}
+              >
+                <th scope="col" className="px-4 py-3 font-medium" style={textStyle(homes, "listTypeLabel")}>{typeLabel}</th>
+                <th scope="col" className="px-4 py-3 font-medium" style={textStyle(homes, "listAreaLabel")}>{areaLabel}</th>
+                <th scope="col" className="px-4 py-3 font-medium" style={textStyle(homes, "listPriceLabel")}>{priceLabel}</th>
                 <th scope="col" className="px-4 py-3 font-medium"><span className="sr-only">Action</span></th>
               </tr>
             </thead>
@@ -116,7 +123,7 @@ export function HomesList({ homes, properties }: HomesListProps) {
                 const sourceIndex = homes.properties.findIndex((item) => item.id === property.id);
                 const price = rowPrice(property);
                 return (
-                  <tr key={property.id} className={rowIndex % 2 === 1 ? "bg-[#f6f7f8]" : "bg-white"}>
+                  <tr key={property.id} style={{ backgroundColor: rowIndex % 2 === 1 ? altRowBg : rowBg }}>
                     <td className="px-4 py-3.5 text-[14px] font-medium text-[var(--color-text)]" style={textStyle(property, "title")}>
                       {property.title}
                     </td>

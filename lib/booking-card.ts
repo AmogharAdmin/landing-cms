@@ -6,7 +6,7 @@ import {
 } from "@/lib/button-background";
 import { resolveMobileCardChrome } from "@/lib/hero-mobile";
 
-export type BookingSpec = { label: string; value: string };
+export type BookingSpec = { label: string; value: string } & Record<string, unknown>;
 
 const LEGACY_SPEC_KEYS = [
   ["landLabel", "landValue"],
@@ -22,7 +22,7 @@ const DEFAULT_SPECS_BG = "#f7f5f1";
 
 export function resolveBookingSpecs(card: SiteData["bookingCard"], options?: { keepEmpty?: boolean }): BookingSpec[] {
   const fromSpecs = Array.isArray(card.specs)
-    ? card.specs.slice(0, MAX_BOOKING_SPECS).map((item) => ({ label: item.label || "", value: item.value || "" }))
+    ? card.specs.slice(0, MAX_BOOKING_SPECS).map((item) => ({ ...item, label: item.label || "", value: item.value || "" }))
     : LEGACY_SPEC_KEYS.map(([labelKey, valueKey]) => ({
         label: String(card[labelKey] || ""),
         value: String(card[valueKey] || ""),

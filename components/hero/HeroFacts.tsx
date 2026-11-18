@@ -6,6 +6,7 @@ import { resolveHeroFactsMobileStyle } from "@/lib/hero-mobile";
 import { cn } from "@/lib/cn";
 import { Icon } from "@/components/ui/Icon";
 import { Container } from "@/components/ui/Container";
+import { textStyle } from "@/lib/typography";
 
 export function HeroFacts() {
   const siteData = useSiteData();
@@ -79,21 +80,19 @@ export function HeroFacts() {
               <div>
                 <p
                   className="text-[14px] font-bold leading-tight text-[var(--color-primary)] sm:text-[15px]"
-                  style={
-                    fact.valueColor || fact.textColor
-                      ? { color: fact.valueColor || fact.textColor }
-                      : undefined
-                  }
+                  style={{
+                    ...textStyle(fact, "value"),
+                    ...(fact.valueColor || fact.textColor ? { color: fact.valueColor || fact.textColor } : {}),
+                  }}
                 >
                   {fact.value}
                 </p>
                 <p
                   className="mt-2 text-[12px] leading-snug text-[var(--color-muted)]"
-                  style={
-                    fact.labelColor || fact.textColor
-                      ? { color: fact.labelColor || fact.textColor }
-                      : undefined
-                  }
+                  style={{
+                    ...textStyle(fact, "label"),
+                    ...(fact.labelColor || fact.textColor ? { color: fact.labelColor || fact.textColor } : {}),
+                  }}
                 >
                   {fact.label}
                 </p>

@@ -9,6 +9,7 @@ import { leadCtaGtmDomAttrs } from "@/lib/lead-form-gtm";
 import { resolveButtonBackgroundStyle } from "@/lib/button-background";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
+import { textStyle } from "@/lib/typography";
 
 export function Highlights() {
   const siteData = useSiteData();
@@ -27,13 +28,19 @@ export function Highlights() {
                 <Icon name={item.icon} className="mx-auto mb-2 size-8 text-[var(--color-accent)]" style={item.iconColor ? { color: item.iconColor } : undefined} />
                 <p
                   className="text-[19px] font-semibold leading-tight text-[var(--color-accent)] sm:text-[20px]"
-                  style={item.valueColor || item.textColor ? { color: item.valueColor || item.textColor } : undefined}
+                  style={{
+                    ...textStyle(item, "value"),
+                    ...(item.valueColor || item.textColor ? { color: item.valueColor || item.textColor } : {}),
+                  }}
                 >
                   {item.value}
                 </p>
                 <p
                   className="mt-2 text-[12px] leading-5 text-white/78"
-                  style={item.labelColor || item.textColor ? { color: item.labelColor || item.textColor } : undefined}
+                  style={{
+                    ...textStyle(item, "label"),
+                    ...(item.labelColor || item.textColor ? { color: item.labelColor || item.textColor } : {}),
+                  }}
                 >
                   {item.label}
                 </p>

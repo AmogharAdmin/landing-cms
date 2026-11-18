@@ -255,6 +255,108 @@ export function AmenitiesEditor({
               })}
             </div>
           </section>
+
+          <section className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-[14px] font-medium text-[#0b1f35]">“And many more” teaser</h2>
+                <p className="text-[11px] text-slate-500">Adds a final grid cell with stacked icons behind each other.</p>
+              </div>
+              <CompactToggle
+                label="Show teaser"
+                checked={value.moreTeaserEnabled === true}
+                onChange={(checked) => onUpdate(["amenities", "moreTeaserEnabled"], checked)}
+              />
+            </div>
+            {value.moreTeaserEnabled ? (
+              <div className="space-y-3">
+                <label className="block max-w-md">
+                  <span className="mb-1 flex items-center gap-1">
+                    <span className="admin-label">Teaser label</span>
+                    <StylePopup title="teaser label" parent={record} fieldKey="moreTeaserLabel" parentPath={["amenities"]} onUpdate={onUpdate} />
+                  </span>
+                  <input
+                    value={value.moreTeaserLabel ?? ""}
+                    onChange={(event) => onUpdate(["amenities", "moreTeaserLabel"], event.target.value)}
+                    className="admin-input"
+                    placeholder="and many more"
+                  />
+                </label>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[12px] font-medium text-[#0b1f35]">Stacked icons (up to 5)</p>
+                  <button
+                    type="button"
+                    disabled={(value.moreTeaserIcons?.length || 0) >= 5}
+                    onClick={() =>
+                      onUpdate(
+                        ["amenities", "moreTeaserIcons"],
+                        [...(value.moreTeaserIcons || []), { icon: "building", iconColor: DEFAULT_ICON_COLOR }],
+                      )
+                    }
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-[11px] font-medium text-slate-700 hover:border-[#b98945] disabled:opacity-50"
+                  >
+                    <Plus className="size-3.5" /> Add icon
+                  </button>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {(value.moreTeaserIcons || []).map((icon, index) => (
+                    <article key={`teaser-${index}`} className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex size-9 items-center justify-center rounded-full bg-[#f7f3ec]" style={{ color: icon.iconColor || DEFAULT_ICON_COLOR }}>
+                          <AmenityIcon item={icon} className="size-4" />
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onUpdate(
+                              ["amenities", "moreTeaserIcons"],
+                              (value.moreTeaserIcons || []).filter((_, itemIndex) => itemIndex !== index),
+                            )
+                          }
+                          className="inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-[11px] font-medium text-rose-600 hover:bg-rose-50"
+                        >
+                          <Trash2 className="size-3.5" /> Remove
+                        </button>
+                      </div>
+                      <CustomIconUpload
+                        value={icon.iconImage || ""}
+                        onChange={(iconImage) => {
+                          const next = [...(value.moreTeaserIcons || [])];
+                          next[index] = { ...next[index], iconImage: iconImage || undefined };
+                          onUpdate(["amenities", "moreTeaserIcons"], next);
+                        }}
+                        uploadEnabled={uploadEnabled}
+                        uploadEndpoint={uploadEndpoint}
+                      />
+                      {!icon.iconImage ? (
+                        <>
+                          <IconPicker
+                            label="Library icon"
+                            value={icon.icon || "building"}
+                            color={icon.iconColor || DEFAULT_ICON_COLOR}
+                            onChange={(nextIcon) => {
+                              const next = [...(value.moreTeaserIcons || [])];
+                              next[index] = { ...next[index], icon: nextIcon };
+                              onUpdate(["amenities", "moreTeaserIcons"], next);
+                            }}
+                          />
+                          <CompactColorField
+                            label="Icon color"
+                            value={icon.iconColor || DEFAULT_ICON_COLOR}
+                            onChange={(iconColor) => {
+                              const next = [...(value.moreTeaserIcons || [])];
+                              next[index] = { ...next[index], iconColor };
+                              onUpdate(["amenities", "moreTeaserIcons"], next);
+                            }}
+                          />
+                        </>
+                      ) : null}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </section>
         </div>
       ) : (
         <div className="space-y-5">
@@ -410,11 +512,20 @@ export function AmenitiesEditor({
               )}
               <CompactColorField
                 label="Text color"
-                value={items[editingItem].textColor || "#0B1F35"}
-                onChange={(textColor) => saveItem(editingItem, { ...items[editingItem], textColor })}
+                value={items[editingItem].textColor || items[editingItem].labelColor || "#0B1F35"}
+                onChange={(textColor) => saveItem(editingItem, { ...items[editingItem], textColor, labelColor: textColor })}
               />
               <label>
-                <span className="admin-label">Label</span>
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Label</span>
+                  <StylePopup
+                    title="label"
+                    parent={items[editingItem] as unknown as Record<string, unknown>}
+                    fieldKey="label"
+                    parentPath={["amenities", "items", editingItem]}
+                    onUpdate={onUpdate}
+                  />
+                </span>
                 <input value={items[editingItem].label} onChange={(event) => saveItem(editingItem, { ...items[editingItem], label: event.target.value })} className="admin-input" />
               </label>
             </div>

@@ -243,6 +243,13 @@ export type AmenityItem = {
   iconImage?: string;
   label: string;
   textColor?: string;
+  labelColor?: string;
+  labelFontSize?: number;
+  labelFontWeight?: number;
+  labelFontFamily?: string;
+  labelLineHeight?: number;
+  labelLetterSpacing?: number;
+  labelWordSpacing?: number;
 };
 
 export type LifestyleCard = {
@@ -712,6 +719,12 @@ export type SiteData = {
     headingColor: string;
     headingAccentColor: string;
     descriptionColor: string;
+    /** Desktop/tablet hero min-height in px (520–1000). Defaults to 660. */
+    sectionHeight?: number;
+    /** Desktop content width as a percent of the container (40–100). */
+    containerWidth?: number;
+    /** Desktop offer-card column width in px (320–520). Defaults to 400/420. */
+    bookingCardWidth?: number;
     /**
      * Mobile-only hero layout: landscape image band on top, offer card slid down.
      * Desktop layout is unchanged.
@@ -868,6 +881,10 @@ export type SiteData = {
     lifestyleCards: LifestyleCard[];
     lifestyleCardsEnabled?: boolean;
     visitCtaEnabled?: boolean;
+    /** Show a final stacked-icons cell labeled “and many more”. */
+    moreTeaserEnabled?: boolean;
+    moreTeaserLabel?: string;
+    moreTeaserIcons?: Array<{ icon?: string; iconImage?: string; iconColor?: string }>;
     cta: Cta;
     visitCta: Cta;
   };
@@ -914,6 +931,12 @@ export type SiteData = {
     cardBorderColor?: string;
     /** Pricing card border width in px. */
     cardBorderWidth?: number;
+    /** List-view table header background. */
+    listHeaderBackgroundColor?: string;
+    /** List-view even row / mobile card background. */
+    listRowBackgroundColor?: string;
+    /** List-view odd row / alternate mobile card background. */
+    listAlternateRowBackgroundColor?: string;
     downloadCta: Cta;
     visitCta: Cta;
   };
@@ -964,6 +987,8 @@ export type SiteData = {
     nearbyCta: Cta;
     connectivityBackgroundColor?: string;
     connectivityIconColor?: string;
+    /** Whether the first connectivity group starts open. Defaults to first. */
+    connectivityDefaultOpen?: "first" | "collapsed";
   };
   enquiry: {
     heading: string;
@@ -999,6 +1024,9 @@ export type SiteData = {
     disclaimerTitle: string;
     disclaimerParagraphs: string[];
     copyrightText: string;
+    managedByLabel?: string;
+    readMore?: string;
+    readLess?: string;
     /** Rich free-text block (same editor as About description) */
     description?: string;
     descriptionWordLimit?: number;

@@ -206,6 +206,34 @@ export function LocationEditor({
               <Plus className="size-3.5" /> Add group
             </button>
           </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <h3 className="text-[13px] font-medium text-[#0b1f35]">Default open state</h3>
+            <div className="mt-2 inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+              {([
+                { id: "first" as const, label: "Open first" },
+                { id: "collapsed" as const, label: "All collapsed" },
+              ]).map((option) => {
+                const active = (value.connectivityDefaultOpen || "first") === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => onUpdate(["location", "connectivityDefaultOpen"], option.id)}
+                    className={`min-h-8 rounded-md px-3 text-[11px] font-semibold transition-colors ${
+                      active ? "bg-[#0b1f35] text-white" : "text-slate-600 hover:bg-white"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-[11px] leading-4 text-slate-500">
+              {(value.connectivityDefaultOpen || "first") === "collapsed"
+                ? "Every connectivity group starts closed."
+                : "The first group opens by default; the rest stay closed."}
+            </p>
+          </div>
           <article className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="text-[13px] font-medium text-[#0b1f35]">Panel colors</h3>

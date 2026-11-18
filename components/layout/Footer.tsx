@@ -23,13 +23,16 @@ export function Footer() {
   const needsReadMore = Boolean(wordLimit && footer.description?.trim() && preview.truncated && totalWords > wordLimit);
   const shownHtml = expanded || !needsReadMore ? richDescription : preview.html;
   const hasFreeText = Boolean(plainHasContent(footer.description || ""));
+  const managedByLabel = footer.managedByLabel?.trim() || "Website Managed By:";
+  const readMoreLabel = footer.readMore?.trim() || "Read More";
+  const readLessLabel = footer.readLess?.trim() || "Read Less";
 
   return (
     <footer className="bg-[#050706] py-10 text-white sm:py-12">
       <Container>
         <div className="space-y-5 text-[12px] leading-5 text-white/58 sm:text-[13px] sm:leading-6">
           <p>
-            <strong className="text-white/82">Website Managed By:</strong>{" "}
+            <strong className="text-white/82" style={textStyle(footer, "managedByLabel")}>{managedByLabel}</strong>{" "}
             <span style={textStyle(footer, "managedBy")}>{footer.managedBy}</span>
           </p>
 
@@ -45,8 +48,9 @@ export function Footer() {
                   type="button"
                   onClick={() => setExpanded((value) => !value)}
                   className="mt-2 text-[12px] font-semibold text-[var(--color-secondary)] transition-colors hover:text-white"
+                  style={textStyle(footer, "readMore")}
                 >
-                  {expanded ? "Read Less" : "Read More"}
+                  {expanded ? readLessLabel : readMoreLabel}
                 </button>
               ) : null}
             </div>
@@ -55,13 +59,13 @@ export function Footer() {
           <div>
             <p className="font-semibold text-white/82" style={textStyle(footer, "reraTitle")}>{footer.reraTitle}</p>
             <ul className="mt-2 space-y-0.5">
-              {footer.reraPhases.map((phase) => <li key={phase}>{phase}</li>)}
+              {footer.reraPhases.map((phase) => <li key={phase} style={textStyle(footer, "reraPhase")}>{phase}</li>)}
             </ul>
           </div>
 
           <div className="space-y-3">
             <p className="font-semibold text-white/82" style={textStyle(footer, "disclaimerTitle")}>{footer.disclaimerTitle}</p>
-            {footer.disclaimerParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {footer.disclaimerParagraphs.map((paragraph) => <p key={paragraph} style={textStyle(footer, "disclaimerParagraph")}>{paragraph}</p>)}
           </div>
         </div>
 

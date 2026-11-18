@@ -54,11 +54,15 @@ export function StickyCTAEditor({ value, onUpdate, intents }: StickyCTAEditorPro
         </label>
 
         <label className="min-w-0">
-          <span className="admin-label">Enquire button label</span>
+          <span className="mb-1 flex items-center gap-1">
+            <span className="admin-label">Enquire button label</span>
+            <StylePopup title="enquire label" parent={record} fieldKey="enquireLabel" parentPath={["stickyCTA"]} onUpdate={onUpdate} />
+          </span>
           <input
             value={value.enquireLabel}
             onChange={(event) => patch({ enquireLabel: event.target.value })}
             className="admin-input"
+            style={textStyle(value, "enquireLabel")}
           />
         </label>
 
@@ -82,11 +86,15 @@ export function StickyCTAEditor({ value, onUpdate, intents }: StickyCTAEditorPro
         </label>
 
         <label className="min-w-0 sm:col-span-2">
-          <span className="admin-label">WhatsApp button label</span>
+          <span className="mb-1 flex items-center gap-1">
+            <span className="admin-label">WhatsApp button label</span>
+            <StylePopup title="whatsapp label" parent={record} fieldKey="whatsappLabel" parentPath={["stickyCTA"]} onUpdate={onUpdate} />
+          </span>
           <input
             value={value.whatsappLabel}
             onChange={(event) => patch({ whatsappLabel: event.target.value })}
             className="admin-input"
+            style={textStyle(value, "whatsappLabel")}
           />
           <span className="mt-1 block text-[10px] text-slate-500">
             Prefill chat text is set under Brand & Contact → WhatsApp message text.

@@ -251,17 +251,46 @@ export function HomesEditor({
           <div className="space-y-4 border-t border-slate-100 pt-4">
             <div className="grid gap-3 sm:grid-cols-3">
               <label>
-                <span className="admin-label">Type column</span>
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Type column</span>
+                  <StylePopup title="type column" parent={record} fieldKey="listTypeLabel" parentPath={["homes"]} onUpdate={onUpdate} />
+                </span>
                 <input value={value.listTypeLabel ?? ""} onChange={(event) => onUpdate(["homes", "listTypeLabel"], event.target.value)} className="admin-input" placeholder="Type" />
               </label>
               <label>
-                <span className="admin-label">Area column</span>
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Area column</span>
+                  <StylePopup title="area column" parent={record} fieldKey="listAreaLabel" parentPath={["homes"]} onUpdate={onUpdate} />
+                </span>
                 <input value={value.listAreaLabel ?? ""} onChange={(event) => onUpdate(["homes", "listAreaLabel"], event.target.value)} className="admin-input" placeholder="Saleable Area" />
               </label>
               <label>
-                <span className="admin-label">Price column</span>
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Price column</span>
+                  <StylePopup title="price column" parent={record} fieldKey="listPriceLabel" parentPath={["homes"]} onUpdate={onUpdate} />
+                </span>
                 <input value={value.listPriceLabel ?? ""} onChange={(event) => onUpdate(["homes", "listPriceLabel"], event.target.value)} className="admin-input" placeholder="Price" />
               </label>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <CompactColorField
+                label="Table header background"
+                value={value.listHeaderBackgroundColor || ""}
+                onChange={(color) => onUpdate(["homes", "listHeaderBackgroundColor"], color || undefined)}
+                placeholder="Transparent"
+              />
+              <CompactColorField
+                label="Row background"
+                value={value.listRowBackgroundColor || ""}
+                onChange={(color) => onUpdate(["homes", "listRowBackgroundColor"], color || undefined)}
+                placeholder="#FFFFFF"
+              />
+              <CompactColorField
+                label="Alternate row background"
+                value={value.listAlternateRowBackgroundColor || ""}
+                onChange={(color) => onUpdate(["homes", "listAlternateRowBackgroundColor"], color || undefined)}
+                placeholder="#F6F7F8"
+              />
             </div>
             <div className="grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
               <div className="space-y-3">
@@ -332,7 +361,10 @@ export function HomesEditor({
       <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-[14px] font-medium text-[#0b1f35]">Category tabs</h2>
+            <div className="flex items-center gap-1">
+              <h2 className="text-[14px] font-medium text-[#0b1f35]">Category tabs</h2>
+              <StylePopup title="tab label" parent={record} fieldKey="tabLabel" parentPath={["homes"]} onUpdate={onUpdate} />
+            </div>
             <p className="text-[11px] text-slate-500">Outline and the selected tab button. Leave a color blank to keep the current look.</p>
           </div>
           <CompactToggle

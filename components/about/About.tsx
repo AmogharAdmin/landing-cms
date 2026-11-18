@@ -45,7 +45,7 @@ export function About() {
               {about.headingAccent ? <span className="mt-1 block text-[var(--color-secondary)]" style={textStyle(about, "headingAccent")}>{about.headingAccent}</span> : null}
             </h2>
             <div
-              className="about-rich-text mt-6 text-justify text-[15px] font-normal leading-7 text-[var(--color-muted)] sm:text-left"
+              className="about-rich-text mt-6 text-justify text-[15px] font-normal leading-7 text-[var(--color-muted)]"
               style={richTextSurfaceStyle(about, "description")}
               dangerouslySetInnerHTML={{ __html: shownHtml }}
             />

@@ -255,6 +255,24 @@ export function ensureRichHtml(value: string): string {
   return plainToRichHtml(value);
 }
 
+function firstBlockTextAlign(html: string): string | null {
+  const blockMatch = html.match(/<(p|div|h2|h3|li|blockquote)\b([^>]*)>/i);
+  if (!blockMatch) return null;
+  const attrs = blockMatch[2] || "";
+  const styleMatch = attrs.match(/\bstyle\s*=\s*(["'])(.*?)\1/i);
+  if (styleMatch) {
+    const alignMatch = styleMatch[2].match(/text-align\s*:\s*(left|center|right|justify)/i);
+    if (alignMatch && ALLOWED_ALIGN.has(alignMatch[1].toLowerCase())) {
+      return alignMatch[1].toLowerCase();
+    }
+  }
+  const alignAttr = attrs.match(/\balign\s*=\s*(["'])(left|center|right|justify)\1/i);
+  if (alignAttr && ALLOWED_ALIGN.has(alignAttr[2].toLowerCase())) {
+    return alignAttr[2].toLowerCase();
+  }
+  return null;
+}
+
 export function truncateHtmlByWords(html: string, wordLimit: number): { html: string; truncated: boolean } {
   const limit = Math.max(0, Math.floor(wordLimit));
   if (!limit) return { html: ensureRichHtml(html), truncated: false };
@@ -264,5 +282,8 @@ export function truncateHtmlByWords(html: string, wordLimit: number): { html: st
   if (words.length <= limit) return { html: sanitized, truncated: false };
 
   // Use the same plain-text truncation on server and client so SSR markup matches hydration.
-  return { html: `<p>${words.slice(0, limit).join(" ")}…</p>`, truncated: true };
+  // Preserve the first block's text-align so collapsed "Read More" matches expanded alignment.
+  const align = firstBlockTextAlign(sanitized);
+  const styleAttr = align ? ` style="text-align: ${align}"` : "";
+  return { html: `<p${styleAttr}>${words.slice(0, limit).join(" ")}…</p>`, truncated: true };
 }

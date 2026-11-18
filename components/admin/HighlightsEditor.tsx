@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import type { Highlight, SiteData } from "@/types/site";
-import { CompactColorField, CtaBox, type IntentOption, type PathPart } from "@/components/admin/editor-ui";
+import { CompactColorField, CtaBox, StylePopup, type IntentOption, type PathPart } from "@/components/admin/editor-ui";
 import { IconPicker } from "@/components/admin/IconPicker";
 import { Icon } from "@/components/ui/Icon";
+import { textStyle } from "@/lib/typography";
 
 const DEFAULT_ICON_COLOR = "#D3A45F";
 
@@ -104,12 +105,18 @@ export function HighlightsEditor({
                 />
               </div>
               <label>
-                <span className="admin-label">Value</span>
-                <input value={items[editing].value} onChange={(event) => saveItem(editing, { ...items[editing], value: event.target.value })} className="admin-input" />
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Value</span>
+                  <StylePopup title="value" parent={items[editing] as unknown as Record<string, unknown>} fieldKey="value" parentPath={["highlights", "items", editing]} onUpdate={onUpdate} />
+                </span>
+                <input value={items[editing].value} onChange={(event) => saveItem(editing, { ...items[editing], value: event.target.value })} className="admin-input" style={textStyle(items[editing], "value")} />
               </label>
               <label>
-                <span className="admin-label">Label</span>
-                <input value={items[editing].label} onChange={(event) => saveItem(editing, { ...items[editing], label: event.target.value })} className="admin-input" />
+                <span className="mb-1 flex items-center gap-1">
+                  <span className="admin-label">Label</span>
+                  <StylePopup title="label" parent={items[editing] as unknown as Record<string, unknown>} fieldKey="label" parentPath={["highlights", "items", editing]} onUpdate={onUpdate} />
+                </span>
+                <input value={items[editing].label} onChange={(event) => saveItem(editing, { ...items[editing], label: event.target.value })} className="admin-input" style={textStyle(items[editing], "label")} />
               </label>
             </div>
             <div className="mt-4 flex items-center justify-between">

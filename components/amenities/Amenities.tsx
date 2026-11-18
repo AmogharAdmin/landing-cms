@@ -34,7 +34,7 @@ export function Amenities() {
               <span className="mt-1 block text-[var(--color-secondary)]" style={textStyle(amenities, "headingAccent")}>{amenities.headingAccent}</span>
             </h2>
             <div className="mt-7 sm:mt-10">
-              <AmenityGrid items={amenities.items} />
+              <AmenityGrid amenities={amenities} />
             </div>
             <div className="mt-auto pt-8 sm:pt-10">
               <CtaLink cta={amenities.cta} variant="dark" className="w-full px-6 py-3 sm:w-auto" leadClickSource={leadClickSourceById.amenitiesEnquire} />

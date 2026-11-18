@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, type CSSProperties } from "react";
 import { useSiteData } from "@/components/providers/SiteDataProvider";
 import { resolveCtaHref } from "@/lib/cta";
 import { leadClickSourceById } from "@/lib/lead-form-buttons";
@@ -23,6 +23,14 @@ export function Hero() {
   const mobileImageFirst = heroMobileBandHasMedia(mobileLayout);
   const mobileContentTop = `calc(var(--mobile-header-offset, 100px) + ${mobileLayout.headerGap}px + ${mobileLayout.cardOffset}px)`;
   const customOverlay = hasCustomHeroOverlay(hero);
+  const sectionHeight = Math.min(1000, Math.max(520, hero.sectionHeight ?? 660));
+  const containerWidth = Math.min(100, Math.max(40, hero.containerWidth ?? 100));
+  const bookingCardWidth = Math.min(520, Math.max(320, hero.bookingCardWidth ?? 400));
+  const desktopLayoutStyle = {
+    minHeight: sectionHeight,
+    "--hero-card-width": `${bookingCardWidth}px`,
+    "--hero-content-width": `${containerWidth}%`,
+  } as CSSProperties;
 
   return (
     <section className="relative" aria-label="Hero">
@@ -83,7 +91,7 @@ export function Hero() {
       </div>
 
       {/* Tablet / desktop: full-bleed media + copy + offer card */}
-      <div className="relative isolate hidden min-h-[660px] overflow-hidden sm:block lg:min-h-[700px]">
+      <div className="relative isolate hidden overflow-hidden sm:block" style={{ minHeight: sectionHeight }}>
         <HeroBackground hero={hero} />
         {customOverlay ? (
           <HeroOverlay hero={hero} />
@@ -100,8 +108,11 @@ export function Hero() {
           </>
         )}
 
-        <Container className="relative z-10 flex min-h-[660px] flex-col justify-center pb-28 pt-28 lg:min-h-[700px]">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_420px]">
+        <Container className="relative z-10 flex flex-col justify-center pb-28 pt-28" style={desktopLayoutStyle}>
+          <div
+            className="mx-auto grid w-full items-center gap-10 lg:grid-cols-[minmax(0,1fr)_var(--hero-card-width)]"
+            style={{ maxWidth: `var(--hero-content-width)` }}
+          >
             <div className="max-w-[610px]">
               <p className="eyebrow" style={textStyle(hero, "eyebrow", { color: hero.eyebrowColor })}>
                 {hero.eyebrow}

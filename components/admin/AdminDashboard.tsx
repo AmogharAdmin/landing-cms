@@ -201,6 +201,7 @@ const fieldLabels: Record<string, string> = {
   titleAlign: "Section title alignment",
   containerWidth: "Container width (%)",
   sectionHeight: "Section height (px)",
+  bookingCardWidth: "Offer card width (px)",
   backgroundImage: "Background image",
   backgroundAlt: "Background image description",
   imageAlt: "Image description (accessibility)",

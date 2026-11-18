@@ -302,7 +302,7 @@ export function ContactSection() {
                 >
                   <ShieldCheck className="mx-auto size-10 text-[var(--color-secondary)]" />
                   <h3 className="mt-3 font-serif text-[22px]">Thank you</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed opacity-80">{section.successMessage}</p>
+                  <p className="mt-2 text-[14px] leading-relaxed opacity-80" style={textStyle(section, "successMessage")}>{section.successMessage}</p>
                   <button
                     type="button"
                     onClick={() => setSent(false)}
@@ -490,7 +490,7 @@ export function ContactSection() {
                       </>
                     ) : (
                       <>
-                        {section.submitLabel}
+                        <span style={textStyle(section, "submitLabel")}>{section.submitLabel}</span>
                         <ArrowRight className="size-4" />
                       </>
                     )}
@@ -501,7 +501,7 @@ export function ContactSection() {
               {section.footerText ? (
                 <div className="mt-4 flex items-start gap-2 opacity-70">
                   <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[var(--color-secondary)]" />
-                  <p className="text-[12px] leading-5">{section.footerText}</p>
+                  <p className="text-[12px] leading-5" style={textStyle(section, "footerText")}>{section.footerText}</p>
                 </div>
               ) : null}
             </div>

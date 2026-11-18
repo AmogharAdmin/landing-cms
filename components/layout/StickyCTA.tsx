@@ -33,7 +33,7 @@ export function StickyCTA() {
               backgroundGradient={stickyCTA.enquireButtonGradient}
               textColor={stickyCTA.enquireButtonTextColor}
             >
-              {stickyCTA.enquireLabel}
+              <span style={textStyle(stickyCTA, "enquireLabel")}>{stickyCTA.enquireLabel}</span>
             </Button>
             <Button
               href={whatsappUrl(site.whatsapp, resolveWhatsappMessage(site))}
@@ -49,7 +49,7 @@ export function StickyCTA() {
             >
               <span className="inline-flex items-center gap-2">
                 <MessageCircle className="size-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">{stickyCTA.whatsappLabel}</span>
+                <span className="hidden sm:inline" style={textStyle(stickyCTA, "whatsappLabel")}>{stickyCTA.whatsappLabel}</span>
                 <span className="sm:hidden">WhatsApp</span>
               </span>
             </Button>
