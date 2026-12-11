@@ -12,6 +12,14 @@ export function isDatabaseConfigured() {
   return Boolean(process.env.DATABASE_URL?.trim());
 }
 
+/** node-pg aliases prefer/require/verify-ca to verify-full and warns; the next major release will weaken them. */
+function normalizePostgresSslMode(connectionString: string) {
+  return connectionString.replace(
+    /([?&])sslmode=(?:prefer|require|verify-ca)(?=&|#|$)/gi,
+    "$1sslmode=verify-full",
+  );
+}
+
 function postgresSsl(connectionString: string): PoolConfig["ssl"] {
   if (/sslmode=disable/i.test(connectionString)) return false;
   return { rejectUnauthorized: false };
@@ -26,9 +34,10 @@ function lookupIPv4(
 }
 
 export function postgresClientConfig(connectionString: string, applicationName: string): PoolConfig {
+  const normalizedConnectionString = normalizePostgresSslMode(connectionString);
   const config: PoolConfig = {
-    connectionString,
-    ssl: postgresSsl(connectionString),
+    connectionString: normalizedConnectionString,
+    ssl: postgresSsl(normalizedConnectionString),
     keepAlive: true,
     connectionTimeoutMillis: 20_000,
     idleTimeoutMillis: 30_000,

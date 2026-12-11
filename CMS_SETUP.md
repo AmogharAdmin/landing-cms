@@ -49,7 +49,7 @@ includes the required TLS options. This project intentionally uses one database
 variable only:
 
 ```env
-DATABASE_URL=postgresql://user:password@your-endpoint-pooler.region.aws.neon.tech/database?sslmode=require
+DATABASE_URL=postgresql://user:password@your-endpoint-pooler.region.aws.neon.tech/database?sslmode=verify-full
 ```
 
 In Vercel, add `DATABASE_URL` under **Project Settings > Environment Variables** for

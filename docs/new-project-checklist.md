@@ -106,7 +106,7 @@ You can log in but the banner stays amber. The admin now shows **specific setup 
 | Symptom in admin | Cause | Fix |
 |------------------|-------|-----|
 | **DATABASE_URL is not set** | Missing env var on Vercel | Add pooled Neon URL → redeploy |
-| **Cannot connect to PostgreSQL** | Wrong URL, DB paused, or non-pooled URL | Use Neon **pooled** URL with `sslmode=require` |
+| **Cannot connect to PostgreSQL** | Wrong URL, DB paused, or non-pooled URL | Use Neon **pooled** URL with `sslmode=verify-full` |
 | **Database tables are not created** | Schema not run | Run `database/postgresql-schema.sql` in Neon |
 | **Analytics / leads tables missing** | Schema not run (or only partially applied) | Re-run `database/postgresql-schema.sql` in Neon |
 | **Initial page content is not seeded** | `migrate-content` not run | `DATABASE_URL=... npm run migrate-content` |

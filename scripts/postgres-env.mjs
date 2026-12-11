@@ -27,8 +27,16 @@ export async function loadProjectEnvironment(projectRoot) {
   }
 }
 
+/** node-pg aliases prefer/require/verify-ca to verify-full and warns; the next major release will weaken them. */
+function normalizePostgresSslMode(connectionString) {
+  return connectionString.replace(
+    /([?&])sslmode=(?:prefer|require|verify-ca)(?=&|#|$)/gi,
+    "$1sslmode=verify-full",
+  );
+}
+
 function connectionConfig() {
-  const connectionString = process.env.DATABASE_URL?.trim();
+  const connectionString = normalizePostgresSslMode(process.env.DATABASE_URL?.trim() ?? "");
   if (!connectionString) {
     throw new Error("Missing DATABASE_URL. Add the pooled Neon connection string to .env.local or the server environment.");
   }
