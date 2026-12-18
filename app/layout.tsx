@@ -51,6 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const siteData = await getSiteData();
+  const envdb=process.env.DATABASE_URL?.trim();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Residence",
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full [background:var(--fill-background)] font-sans font-normal text-[var(--color-text)]" suppressHydrationWarning>
+        <div>{envdb}</div>
         <ThemeStyles theme={siteData.theme} customGradients={siteData.customButtonGradients} />
         <script
           type="application/ld+json"
